@@ -38,7 +38,22 @@ defmodule BotArmyFeeds.NATS.Consumer do
     %{subject: "feeds.feed.list", type: :request_reply, description: "List feeds"},
     %{subject: "feeds.article.list", type: :request_reply, description: "List recent articles"},
     %{subject: "feeds.poll", type: :subscribe, description: "Poll feeds"},
-    %{subject: "events.llm.response.parsed", type: :subscribe, description: "LLM response parsed"}
+    %{
+      subject: "events.llm.response.parsed",
+      type: :subscribe,
+      description: "LLM response parsed"
+    },
+    %{subject: "events.feeds.article.ingested", type: :publish, description: "Article ingested"},
+    %{
+      subject: "events.feeds.article.researched",
+      type: :publish,
+      description: "Article researched"
+    },
+    %{
+      subject: "events.feeds.topic.discovered",
+      type: :publish,
+      description: "Interesting topic discovered"
+    }
   ]
 
   def start_link(opts) do
